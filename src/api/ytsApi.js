@@ -1,13 +1,24 @@
 import axios from 'axios';
 
-export const getMovies = async ({ limit = 10, page = 1, query = '' }) => {
+export const getMovies = async ({
+                                    limit = 10,
+                                    page = 1,
+                                    query = '',
+                                    genre = '',
+                                    minimum_rating = '',
+                                    quality = '',
+                                    sort_by = '',
+                                }) => {
     try {
         const response = await axios.get('https://yts.mx/api/v2/list_movies.json', {
             params: {
                 limit,
                 page,
                 query_term: query,
-                sort_by: 'year',
+                genre,
+                minimum_rating,
+                quality,
+                sort_by,
                 order_by: 'desc'
             }
         });
